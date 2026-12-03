@@ -1,7 +1,7 @@
 namespace Innovayse.Hostpanel.Plugins.CentralNic.Domain.Enums;
 
 /// <summary>The CentralNic Reseller system a call runs against.</summary>
-internal enum CentralNicEnvironment
+public enum CentralNicEnvironment
 {
     /// <summary>The live system, where every registration and renewal is billed.</summary>
     Live = 1,

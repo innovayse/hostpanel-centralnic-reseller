@@ -1,7 +1,7 @@
 namespace Innovayse.Hostpanel.Plugins.CentralNic.Domain.Enums;
 
 /// <summary>Why CentralNic Reseller gave no answer the plugin can act on.</summary>
-internal enum CentralNicUnavailableKind
+public enum CentralNicUnavailableKind
 {
     /// <summary>A documented temporary failure: 420, 421 or 423, or a closing server (520, 521).</summary>
     TemporaryFailure = 1,
