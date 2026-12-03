@@ -56,20 +56,13 @@ jobs:
           cp "$out/Innovayse.Hostpanel.Plugins.CentralNic.dll" dist/centralnic-reseller/
           cp "$PROJECT_DIR/plugin.json" dist/centralnic-reseller/
           cp CHANGELOG.md dist/centralnic-reseller/
-          expected=3
-          if [ -f "$PROJECT_DIR/assets/icon.png" ]; then
-            mkdir -p dist/centralnic-reseller/assets
-            cp "$PROJECT_DIR/assets/icon.png" dist/centralnic-reseller/assets/
-            expected=$((expected + 1))
-          fi
-          if ls screenshots/*.webp >/dev/null 2>&1; then
-            mkdir -p dist/centralnic-reseller/screenshots
-            cp screenshots/*.webp dist/centralnic-reseller/screenshots/
-            expected=$((expected + $(ls screenshots/*.webp | wc -l)))
-          fi
+          mkdir -p dist/centralnic-reseller/assets
+          cp "$PROJECT_DIR/assets/icon.png" dist/centralnic-reseller/assets/
+          mkdir -p dist/centralnic-reseller/screenshots
+          cp screenshots/*.webp dist/centralnic-reseller/screenshots/
           count=$(find dist/centralnic-reseller -type f | wc -l)
-          if [ "$count" -ne "$expected" ]; then
-            echo "Expected the assembly, the manifest, the changelog and the optional icon and screenshots only, found $count files."
+          if [ "$count" -ne "$((4 + $(ls screenshots/*.webp | wc -l)))" ]; then
+            echo "Expected the assembly, the manifest, the changelog, the icon and the screenshots only, found $count files."
             exit 1
           fi
           if [ -e "$out/Hostpanel.Sdk.dll" ]; then
