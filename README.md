@@ -144,6 +144,14 @@ answers reply blocks in the documented shape.
 
 ## Brand assets
 
-The listing needs the official CentralNic Reseller square app icon at `src/Innovayse.Hostpanel.Plugins.CentralNic/assets/icon.png`,
-the SVG sources in `design/` and the 1600 by 1000 WebP pictures in `screenshots/`. They are not in the repository yet,
-so the build (which copies the icon) and the listing tests fail until they are added.
+The CentralNic Reseller name and logo belong to their owner and are used here only to identify the integration. The logo and the
+square app icon are the files the vendor serves from its own website https://www.centralnicreseller.com/, taken unaltered:
+
+- https://www.centralnicreseller.com/wp-content/themes/team-internet/media/dist/img/global/logo.svg (the logo, kept unaltered as `design/centralnic-logo.svg`)
+- https://www.centralnicreseller.com/wp-content/themes/team-internet/media/dist/img/favicon/apple-touch-icon.png (the square app icon, kept unaltered as `assets/icon.png`)
+
+- `src/Innovayse.Hostpanel.Plugins.CentralNic/assets/icon.png` is the official square app icon.
+- The cover and the screenshots in `screenshots/` are mock-ups of this plugin's own Hostpanel screens, drawn in the
+  editable SVG sources in `design/` and rendered to 1600 by 1000 WebP. They show the official logo in the header and are
+  not copies of the vendor's site.
+
