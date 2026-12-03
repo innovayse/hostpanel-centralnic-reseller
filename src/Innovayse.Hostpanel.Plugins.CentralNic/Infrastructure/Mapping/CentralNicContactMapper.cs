@@ -37,8 +37,8 @@ internal static class CentralNicContactMapper
     }
 
     /// <summary>
-    /// Gets the phone number in the <c>+CC.NNNN</c> form the API requires. The host's parsed number is formatted from its
-    /// parts; a contact without one (an older host, or a number the host could not parse) keeps its stored text.
+    /// Gets the phone number in the <c>+CC.NNNN</c> form the API requires. The host's parsed number is formatted from
+    /// its parts; a contact without one (an older host, or a number the host could not parse) keeps its stored text.
     /// </summary>
     /// <param name="contact">The contact. Personal data.</param>
     /// <returns>The phone number to send.</returns>

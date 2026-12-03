@@ -63,7 +63,10 @@ internal sealed class CentralNicApiClient : ICentralNicApi
             ct);
         return reply.Code == CentralNicReturnCodes.Success
             ? CentralNicResult<CentralNicDomainInfo>.Of(CentralNicReplyReader.Domain(domain, reply))
-            : CentralNicResult<CentralNicDomainInfo>.Refused(FailureOf(reply, CentralNicCommands.StatusDomain));
+            : CentralNicResult<CentralNicDomainInfo>.Refused(FailureOf(
+                reply,
+                CentralNicCommands.StatusDomain,
+                logRefusal: CentralNicFailures.Of(reply.Code) is not CentralNicFailure.NotFound));
     }
 
     /// <inheritdoc/>
@@ -442,18 +445,25 @@ internal sealed class CentralNicApiClient : ICentralNicApi
     /// </summary>
     /// <param name="reply">The reply.</param>
     /// <param name="command">The command.</param>
+    /// <param name="logRefusal">
+    /// Whether to log the refusal; false for an answer the caller expects, such as a domain that is not in the account.
+    /// </param>
     /// <returns>The failure.</returns>
     /// <exception cref="CentralNicUnexpectedReplyException">
     /// The code is a success other than the one the command answers, which the plugin does not understand.
     /// </exception>
-    private CentralNicFailure FailureOf(CentralNicReply reply, string command)
+    private CentralNicFailure FailureOf(CentralNicReply reply, string command, bool logRefusal = true)
     {
         var failure = CentralNicFailures.Of(reply.Code)
             ?? throw new CentralNicUnexpectedReplyException(command, $"return code {reply.Code} was not expected");
-        _logger.LogWarning(
-            "CentralNic Reseller refused {Command} with return code {Code}.",
-            command,
-            reply.Code);
+        if (logRefusal)
+        {
+            _logger.LogWarning(
+                "CentralNic Reseller refused {Command} with return code {Code}.",
+                command,
+                reply.Code);
+        }
+
         return failure;
     }
 

@@ -91,12 +91,13 @@ public sealed class CentralNicConnectionTestTests
     public async Task GetStatusAsync_TestsTheSavedSettings()
     {
         var server = new FakeCentralNicServer(CentralNicHarness.Login, CentralNicHarness.Password);
+        var prefix = $"integration:{CentralNicRegistrarPlugin.PluginId}:";
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
-                [CentralNicConfigKeys.Login] = CentralNicHarness.Login,
-                [CentralNicConfigKeys.Password] = CentralNicHarness.Password,
-                [CentralNicConfigKeys.TestMode] = "true",
+                [$"{prefix}{CentralNicConfigKeys.Login}"] = CentralNicHarness.Login,
+                [$"{prefix}{CentralNicConfigKeys.Password}"] = CentralNicHarness.Password,
+                [$"{prefix}{CentralNicConfigKeys.TestMode}"] = "true",
             })
             .Build();
         var plugin = new CentralNicRegistrarPlugin(

@@ -6,15 +6,15 @@ using Innovayse.Hostpanel.Plugins.CentralNic.Tests.Support;
 namespace Innovayse.Hostpanel.Plugins.CentralNic.Tests.Application;
 
 /// <summary>
-/// The phone and fax numbers of a contact reach AddContact in the <c>+CC.NNNN</c> form the API requires, and a repeat of
-/// a contact change is still recognized when the host stores the number with other punctuation.
+/// The phone and fax numbers of a contact reach AddContact in the <c>+CC.NNNN</c> form the API requires, and a repeat
+/// of a contact change is still recognized when the host stores the number with other punctuation.
 /// </summary>
 public sealed class CentralNicContactPhoneTests
 {
     /// <summary>The domain the contact tests use.</summary>
     private const string Name = "example.com";
 
-    /// <summary>A registration with the host's parsed number sends it as <c>+CC.NNNN</c>, not the stored text.</summary>
+    /// <summary>A registration with the host's parsed number sends it as <c>+CC.NNNN</c>, not stored text.</summary>
     [Fact]
     public async Task RegisterAsync_ParsedPhone_IsSentInEppForm()
     {
@@ -29,7 +29,7 @@ public sealed class CentralNicContactPhoneTests
         Assert.Equal("+374.10123456", add.Field("phone"));
     }
 
-    /// <summary>A contact without a parsed number keeps its stored text, and a fax number is sent in the same form.</summary>
+    /// <summary>A contact without a parsed number keeps its stored text; a fax number is sent the same way.</summary>
     [Fact]
     public async Task RegisterAsync_NoParsedPhone_KeepsTheStoredTextAndSendsTheFax()
     {
@@ -43,7 +43,7 @@ public sealed class CentralNicContactPhoneTests
         Assert.Equal("+1.5550199", add.Field("fax"));
     }
 
-    /// <summary>The same contact set twice is applied, though the host's text differs from the registrar's form.</summary>
+    /// <summary>The same contact set twice is applied, though the host text differs from the registrar.</summary>
     [Fact]
     public async Task SetContactAsync_PhoneWithOtherPunctuation_RepeatIsAlreadyApplied()
     {
