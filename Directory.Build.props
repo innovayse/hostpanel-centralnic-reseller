@@ -14,7 +14,7 @@
     <Company>Innovayse</Company>
     <Authors>Innovayse</Authors>
     <Copyright>Copyright (c) 2026 Innovayse</Copyright>
-    <RepositoryUrl>https://github.com/innovayse/hostpanel-centralnic</RepositoryUrl>
+    <RepositoryUrl>https://github.com/innovayse/hostpanel-centralnic-reseller</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
 </Project>
