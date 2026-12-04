@@ -20,7 +20,7 @@ public sealed class OwnershipTests
         Assert.Contains("<Authors>Innovayse</Authors>", props, StringComparison.Ordinal);
         Assert.Contains("<Copyright>Copyright (c) 2026 Innovayse</Copyright>", props, StringComparison.Ordinal);
         Assert.Contains(
-            "<RepositoryUrl>https://github.com/innovayse/hostpanel-centralnic</RepositoryUrl>",
+            "<RepositoryUrl>https://github.com/innovayse/hostpanel-centralnic-reseller</RepositoryUrl>",
             props,
             StringComparison.Ordinal);
     }
